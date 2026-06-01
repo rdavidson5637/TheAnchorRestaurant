@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-charcoal font-sans text-cream antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif text-white;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-sm bg-gold px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-charcoal transition-all duration-300 hover:bg-gold-light hover:shadow-lg;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-sm border-2 border-white px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:bg-white hover:text-charcoal;
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center rounded-sm border-2 border-gold px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-gold transition-all duration-300 hover:bg-gold hover:text-charcoal;
+  }
+
+  .section-padding {
+    @apply px-6 py-20 md:px-12 lg:px-24 lg:py-28;
+  }
+
+  .nav-link {
+    @apply relative text-sm font-medium uppercase tracking-widest text-cream/90 transition-colors duration-300 hover:text-gold;
+  }
+
+  .nav-link::after {
+    content: "";
+    @apply absolute -bottom-1 left-0 h-0.5 w-0 bg-gold transition-all duration-300;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+  .card-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover;
+  }
+
+  .gradient-ocean {
+    background: linear-gradient(
+      135deg,
+      #0a1628 0%,
+      #1a3a4a 35%,
+      #2d5a6b 60%,
+      #1c3d4d 100%
+    );
+  }
+
+  .gradient-hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(28, 28, 30, 0.4) 0%,
+      rgba(28, 28, 30, 0.75) 50%,
+      rgba(28, 28, 30, 0.95) 100%
+    );
+  }
+
+  .dish-image-gradient {
+    background: linear-gradient(
+      to top,
+      rgba(28, 28, 30, 0.95) 0%,
+      rgba(28, 28, 30, 0.3) 50%,
+      transparent 100%
+    );
+  }
+}
